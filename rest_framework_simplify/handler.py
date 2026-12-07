@@ -61,8 +61,6 @@ def _log_exception(exc: Exception, context: _Context, status_code: int, error_me
     logger = logging.getLogger('rest-framework-simplify-exception')
 
     extra = {
-        'query_params': _get_redacted_rq_query_params(exc, context),
-        'request_data': _get_redacted_rq_data(exc, context),
         'method': context['request'].method,
         'endpoint': context['request'].path,
         'status_code': status_code,
