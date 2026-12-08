@@ -29,8 +29,7 @@ The logger named `rest-framework-simplify-exception` must be configured to see t
 #### Request Data Logging
 
 The exception handler does not include request bodies or query parameters in log metadata. The
-`sensitive_rq_data` and `sensitive_rq_query_params` decorators remain available for compatibility
-with existing applications, but are no longer needed to prevent request data from being logged.
+previous sensitive request decorators were removed because request data is no longer logged.
 
 ## Models
 Django Rest Framework Simplify provides a `SimplifyModel` class, which subclasses Django's `DjangoModel` class. The `SimplifyModel` allows you to have additional properties on your model, for example:

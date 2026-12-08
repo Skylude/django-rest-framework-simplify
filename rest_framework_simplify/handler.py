@@ -44,10 +44,6 @@ def exception_handler(exc: Exception, context: _Context) -> Response:
     return Response({ 'errorMessage': error_message }, status=status_code)
 
 
-# Retained for compatibility with consumers that import the previous redaction marker.
-REDACT_MESSAGE = f'**Redacted by {exception_handler.__module__}.{exception_handler.__name__}**'
-
-
 def _django_to_rest_framework(exc: Exception):
     if isinstance(exc, Http404):
         return exceptions.NotFound(*exc.args)

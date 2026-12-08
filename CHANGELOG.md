@@ -2,7 +2,7 @@
 [SECURITY]
 - Removed request bodies and query parameters from exception log metadata to prevent sensitive
   request data from being written to logs.
-- Retained the sensitive request decorators for compatibility with existing consumers.
+- Removed the obsolete sensitive request decorators and redaction marker.
 
 ### 1/22/2024 4.0.0
 [DJANGO UPGRADE]
