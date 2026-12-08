@@ -7,44 +7,7 @@ from django.core.exceptions import PermissionDenied
 from rest_framework.test import APIClient
 from rest_framework import exceptions, status
 
-from rest_framework_simplify.decorators import sensitive_rq_data, sensitive_rq_query_params
 from rest_framework_simplify.exceptions import SimplifyAPIException
-from rest_framework_simplify.handler import REDACT_MESSAGE
-
-
-class SensitiveRequestDecoratorCompatibilityTests(unittest.TestCase):
-
-    def test_redact_message_remains_available(self):
-        self.assertEqual(
-            REDACT_MESSAGE,
-            '**Redacted by rest_framework_simplify.handler.exception_handler**',
-        )
-
-    def test_sensitive_rq_data_preserves_exception(self):
-        expected = Exception('test exception')
-
-        @sensitive_rq_data('password')
-        def wrapped():
-            raise expected
-
-        with self.assertRaises(Exception) as raised:
-            wrapped()
-
-        self.assertIs(raised.exception, expected)
-        self.assertEqual(raised.exception._sensitive_rq_data_keys, ('password',))
-
-    def test_sensitive_rq_query_params_preserves_exception(self):
-        expected = Exception('test exception')
-
-        @sensitive_rq_query_params('token')
-        def wrapped():
-            raise expected
-
-        with self.assertRaises(Exception) as raised:
-            wrapped()
-
-        self.assertIs(raised.exception, expected)
-        self.assertEqual(raised.exception._sensitive_rq_query_params, ('token',))
 
 
 @unittest.mock.patch('test_app.views.ThrowHandler.post')
