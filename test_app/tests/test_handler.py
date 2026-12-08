@@ -9,9 +9,16 @@ from rest_framework import exceptions, status
 
 from rest_framework_simplify.decorators import sensitive_rq_data, sensitive_rq_query_params
 from rest_framework_simplify.exceptions import SimplifyAPIException
+from rest_framework_simplify.handler import REDACT_MESSAGE
 
 
 class SensitiveRequestDecoratorCompatibilityTests(unittest.TestCase):
+
+    def test_redact_message_remains_available(self):
+        self.assertEqual(
+            REDACT_MESSAGE,
+            '**Redacted by rest_framework_simplify.handler.exception_handler**',
+        )
 
     def test_sensitive_rq_data_preserves_exception(self):
         expected = Exception('test exception')
