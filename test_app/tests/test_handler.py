@@ -11,6 +11,35 @@ from rest_framework_simplify.decorators import sensitive_rq_data, sensitive_rq_q
 from rest_framework_simplify.exceptions import SimplifyAPIException
 
 
+class SensitiveRequestDecoratorCompatibilityTests(unittest.TestCase):
+
+    def test_sensitive_rq_data_preserves_exception(self):
+        expected = Exception('test exception')
+
+        @sensitive_rq_data('password')
+        def wrapped():
+            raise expected
+
+        with self.assertRaises(Exception) as raised:
+            wrapped()
+
+        self.assertIs(raised.exception, expected)
+        self.assertEqual(raised.exception._sensitive_rq_data_keys, ('password',))
+
+    def test_sensitive_rq_query_params_preserves_exception(self):
+        expected = Exception('test exception')
+
+        @sensitive_rq_query_params('token')
+        def wrapped():
+            raise expected
+
+        with self.assertRaises(Exception) as raised:
+            wrapped()
+
+        self.assertIs(raised.exception, expected)
+        self.assertEqual(raised.exception._sensitive_rq_query_params, ('token',))
+
+
 @unittest.mock.patch('test_app.views.ThrowHandler.post')
 class ThrowHandlerTests(unittest.TestCase):
 
@@ -102,6 +131,8 @@ class ThrowHandlerTests(unittest.TestCase):
             error_message = mock_log.call_args[0][0]
             extra = mock_log.call_args[1]['extra']
             self.assertEqual(error_message, mock_exc.default_detail)
+            self.assertNotIn('query_params', extra)
+            self.assertNotIn('request_data', extra)
             self.assertEqual(extra['method'], 'POST')
             self.assertEqual(extra['endpoint'], '/throws')
             self.assertEqual(extra['status_code'], res.status_code)

@@ -1,3 +1,9 @@
+### 12/8/2026 4.0.11.dev1
+[SECURITY]
+- Removed request bodies and query parameters from exception log metadata to prevent sensitive
+  request data from being written to logs.
+- Retained the sensitive request decorators for compatibility with existing consumers.
+
 ### 1/22/2024 4.0.0
 [DJANGO UPGRADE]
 - Upgraded for official `Django4.2` compatibility

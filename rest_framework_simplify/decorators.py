@@ -3,13 +3,10 @@ from functools import wraps
 
 def sensitive_rq_data(*keys):
     """
-    sensitive_rq_data decorates a view method to annotate raised exceptions with keys deemed
-    sensitive to logging.
+    Retained for compatibility with applications that mark request body fields as sensitive.
 
-    These annotations are used in the rest_framework_simplify.handler.exception_handler to avoid
-    including these keys in the rq_data extra on the exception log.
-
-    Note the keys are compared as all lower with underscores removed.
+    The exception handler no longer logs request bodies, so these annotations are not currently
+    consumed by rest_framework_simplify.
     """
     def decorator(func):
         @wraps(func)
@@ -25,13 +22,10 @@ def sensitive_rq_data(*keys):
 
 def sensitive_rq_query_params(*keys):
     """
-    sensitive_rq_query_params decorates a view method to annotate raised exceptions with keys
-    deemed sensitive to logging.
+    Retained for compatibility with applications that mark query parameters as sensitive.
 
-    These annotations are used in the rest_framework_simplify.handler.exception_handler to avoid
-    including these keys in the rq_query_params extra on the exception log.
-
-    Note the keys are compared as all lower with underscores removed.
+    The exception handler no longer logs query parameters, so these annotations are not currently
+    consumed by rest_framework_simplify.
     """
     def decorator(func):
         @wraps(func)
