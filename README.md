@@ -26,11 +26,6 @@ REST_FRAMEWORK = {
 ```
 The logger named `rest-framework-simplify-exception` must be configured to see the logs.
 
-#### Request Data Logging
-
-The exception handler does not include request bodies or query parameters in log metadata. The
-previous sensitive request decorators were removed because request data is no longer logged.
-
 ## Models
 Django Rest Framework Simplify provides a `SimplifyModel` class, which subclasses Django's `DjangoModel` class. The `SimplifyModel` allows you to have additional properties on your model, for example:
  * `CACHE` (bool) => Specifies if you want to cache the GET request.
