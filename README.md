@@ -26,16 +26,6 @@ REST_FRAMEWORK = {
 ```
 The logger named `rest-framework-simplify-exception` must be configured to see the logs.
 
-#### Logging Sensitive Data
-
-The exception handler may log sensitive data with `request_data` and `query_params`. To avoid this,
-you must decorate your view method with the appropriate decorators:
-- `rest_framework_simplify.decorators.sensitive_rq_data`
-- `rest_framework_simplify.decorators.sensitive_rq_query_params`.
-
-A good rule of thumb, if you aren't comfortable with the query params or body of the endpoint you're
-working on being in logs, then you need these decorators.
-
 ## Models
 Django Rest Framework Simplify provides a `SimplifyModel` class, which subclasses Django's `DjangoModel` class. The `SimplifyModel` allows you to have additional properties on your model, for example:
  * `CACHE` (bool) => Specifies if you want to cache the GET request.
