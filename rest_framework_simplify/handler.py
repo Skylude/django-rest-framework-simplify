@@ -24,9 +24,6 @@ def exception_handler(exc: Exception, context: _Context) -> Response:
     PermissionDenied.
 
     NotAuthenticated and AuthenticationFailed are coerced to a 403 status.
-
-    Request bodies and query parameters are intentionally excluded from log metadata to prevent
-    sensitive request data from being written to logs.
     """
     # Historically, 400 has been the default instead of 500.
     status_code = status.HTTP_400_BAD_REQUEST
